@@ -1,0 +1,25 @@
+3. Describe how to incorporate code changes from a specific commit in one
+Git branch, to another Git branch.
+
+To incorporate code changes from a specific commit in one Git branch to another, you use git cherry-pick. 
+First, find the commit hash on the source branch, then switch to the target branch and run git cherry-pick <commit-hash>. 
+Git will apply the changes from that commit to your current branch Literally, just "copying" a specific commit from other branch to your current branch.
+
+In simple scenarios;
+
+1. Find the commit hash of the specific commit on the source branch (e.g., brnch2):
+    git log brnch2 --oneline
+
+2. Switch to the target branch where you want the changes (e.g., master):
+    git checkout master
+
+3. Cherry-pick the commit using its hash:
+    git cherry-pick <commit-hash>
+    -This applies the changes from that commit to your current branch.
+
+4. Resolve any conflicts if Git cannot automatically apply the changes:
+    git add .
+    git cherry-pick --continue
+
+5. Push the changes to the remote repository if needed:
+    git push origin master

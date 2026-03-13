@@ -1,0 +1,103 @@
+:root {
+    --primary-color: #4f46e5;    /* Modern Indigo */
+    --error-color: #ef4444;      /* Soft Red */
+    --bg-color: #f8fafc;         /* Light Blue-Grey */
+    --text-main: #1e293b;
+    --border-default: #cbd5e1;
+}
+
+body { 
+    font-family: 'Inter', system-ui, sans-serif; 
+    padding: 40px 20px; 
+    background-color: var(--bg-color); 
+    color: var(--text-main);
+    display: flex;
+    justify-content: center;
+}
+
+.form-container { 
+    background: white; 
+    padding: 32px; 
+    border-radius: 12px; 
+    max-width: 450px; 
+    width: 100%;
+    box-shadow: 0 10px 15px -3px rgba(0, 0, 0, 0.1); /* Subtle Shadow */
+}
+
+h2 { margin-top: 0; color: var(--text-main); font-size: 1.5rem; }
+
+.field-group { margin-bottom: 20px; position: relative; }
+
+label { 
+    display: block; 
+    font-weight: 600; 
+    font-size: 0.9rem;
+    margin-bottom: 6px; 
+    color: #475569;
+}
+
+input { 
+    width: 100%; 
+    padding: 10px 12px; 
+    box-sizing: border-box; 
+    border: 1.5px solid var(--border-default); 
+    border-radius: 6px;
+    font-size: 1rem;
+    transition: all 0.2s ease; /* Smooth transition */
+}
+
+/* Junior Tip: Dagdagan ng Focus state para sa accessibility */
+input:focus {
+    outline: none;
+    border-color: var(--primary-color);
+    box-shadow: 0 0 0 3px rgba(79, 70, 229, 0.1);
+}
+
+/* State kapag may error */
+input.is-invalid {
+    border-color: var(--error-color);
+    background-color: #fffafb;
+}
+
+.error-message { 
+    color: var(--error-color); 
+    font-size: 0.75rem; 
+    margin-top: 4px; 
+    font-weight: 500;
+    display: none; 
+}
+
+.nested { 
+    margin: 20px 0 20px 10px; 
+    border-left: 3px solid #e2e8f0; 
+    padding-left: 15px; 
+}
+
+.nested h4 { 
+    font-size: 0.9rem; 
+    color: #64748b; 
+    text-transform: uppercase; 
+    letter-spacing: 0.05em;
+    margin-bottom: 15px;
+}
+
+button { 
+    width: 100%;
+    background: var(--primary-color); 
+    color: white; 
+    border: none; 
+    padding: 12px; 
+    border-radius: 6px;
+    font-weight: 600;
+    font-size: 1rem;
+    cursor: pointer; 
+    transition: background 0.2s;
+}
+
+button:hover {
+    background: #4338ca;
+}
+
+button:active {
+    transform: scale(0.98); /* Mock "press" effect */
+}
